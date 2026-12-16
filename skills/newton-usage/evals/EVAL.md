@@ -15,6 +15,8 @@ They do not establish executable simulation correctness or a compatibility range
   listing, help, and launch, even when the project environment is not activated.
 - Define acceptance criteria before building and choose the simplest supported
   solver configuration, including a single solver before unnecessary coupling.
+- Ground solver recommendations in the solver overview's task list and feature
+  tables, and route known symptoms to the FAQ and solver-specific guides.
 - Preserve assets and avoid installing dependencies without authorization.
 - Check effective model state, finite values, penetration, joint travel, and task
   behavior over the required horizon instead of relying on rendered appearance.

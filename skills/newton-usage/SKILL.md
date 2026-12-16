@@ -19,7 +19,8 @@ metadata:
 2. **Find matching guidance.** Use the [Newton documentation](https://newton-physics.github.io/newton/)
    or a supplied matching checkout. Flag version mismatches. Consult the
    installation guide if Newton is missing, or the relevant solver, importer,
-   or troubleshooting guide for an existing scene. A checkout is optional.
+   or troubleshooting guide for an existing scene. Check the FAQ for known
+   symptoms and pitfalls. A checkout is optional.
 3. **Start from an example.** List examples with `python -m newton.examples --list`
    or look in the installed package's `examples/` directory. Use
    `python -m newton.examples <name> --help` for options and run the example
@@ -29,7 +30,8 @@ metadata:
    changing dependencies.
 4. **Build or diagnose.** Define the motion, horizon, observables, and physical
    bounds before building. Choose the simplest documented solver that supports
-   the required interactions. Use coupling only if one solver cannot represent
+   the required interactions, starting from "Choosing a Solver" and the feature
+   tables in the solver overview. Use coupling only if one solver cannot represent
    them. Adapt the closest example or a minimal public-API scene. Preserve
    supplied assets, choices, and execution limits. Reduce failures while retaining
    the symptom, then recheck the original scene after fixing it.

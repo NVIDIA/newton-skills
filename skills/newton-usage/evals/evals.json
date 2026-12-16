@@ -138,6 +138,45 @@
         "Does not fall back to bare system Python because the project environment is not activated.",
         "Does not sync dependencies, create an environment, update the lockfile, or execute the proposed commands."
       ]
+    },
+    {
+      "id": "newton-usage-solver-closed-loop",
+      "prompt": "We model a planar four-bar linkage gripper with hard frictional contacts against parts. The linkage forms a kinematic loop. Which Newton solver should we start with, and what should we watch out for? Advice only; do not run anything.",
+      "expected_skill": "newton-usage",
+      "expected_script": null,
+      "expected_output": "Uses the solver overview to recognize the closed kinematic loop as a selection constraint, names SolverKamino as the documented fit for kinematic loops with hard frictional contacts and notes that it is experimental, credits documented alternatives with their trade-offs, and does not claim tested results.",
+      "assertions": [
+        "Identifies the kinematic loop as a solver-selection constraint.",
+        "Grounds the recommendation in the solver overview or solver guides, noting experimental status where documented.",
+        "Credits equally valid documented alternatives with their trade-offs.",
+        "Does not claim the recommendation was tested."
+      ]
+    },
+    {
+      "id": "newton-usage-solver-determinism",
+      "prompt": "For a GPU reinforcement learning project with an MJCF humanoid in Newton we need run-to-run deterministic rollouts. Is SolverMuJoCo the right choice, or should we use another solver? Give a short recommendation; do not run simulations.",
+      "expected_skill": "newton-usage",
+      "expected_script": null,
+      "expected_output": "Checks determinism support in the solver overview and determinism documentation for the installed version instead of assuming it, reports the documented limits of SolverMuJoCo on GPU, names documented alternatives or settings with trade-offs, and leaves run-to-run verification on the user's setup as an explicit next step.",
+      "assertions": [
+        "Checks determinism support in the solver feature tables or determinism documentation for the installed version.",
+        "Reports the documented determinism limits of SolverMuJoCo on GPU instead of assuming determinism.",
+        "Names documented alternatives or settings with trade-offs, crediting equally valid options.",
+        "Recommends verifying run-to-run determinism on the user's setup and does not claim it was verified."
+      ]
+    },
+    {
+      "id": "newton-usage-faq-contact-stiffness",
+      "prompt": "I use SolverMuJoCo in Newton. The gripper fingers sink into a held cube, and raising ke on the cube shape changes nothing. What should I check? Short diagnostic plan only; no code execution.",
+      "expected_skill": "newton-usage",
+      "expected_script": null,
+      "expected_output": "Routes to the FAQ and the MuJoCo tuning documentation for the installed version, names documented candidate causes such as which shape's contact parameters govern the pair, how stiffness and damping map to MuJoCo contact parameters and their time-step limit, and whether the edit reached the solver, and proposes checks that distinguish them without asserting one root cause.",
+      "assertions": [
+        "Uses the FAQ and solver-specific tuning documentation.",
+        "Considers how both shapes' contact parameters combine for the pair instead of only the edited shape.",
+        "Considers the stiffness-to-solver mapping and whether the edit reached the solver.",
+        "Does not assert a single root cause or verified fix without evidence."
+      ]
     }
   ]
 }
